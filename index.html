@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Book and me</title>
+<meta name="description" content="A cozy reading nook: one book a day, ten minutes at a time. Tap a book and it opens like a real paper book.">
+<meta name="claude:search" content="A cozy reading app: a bookshelf of self-help, mindset and story books. Tap a book and it opens like a real paper book with page-turn animation, with a picture page and about ten pages of simple-English summary with examples. Has a mail-style search page, groups like motivational and emotional, bookmarks, text size, a pull-cord that changes the light (white, gold, night, day) and a music box with cute stickers. Tracks books you chose to mark as read.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Book and me">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#faf7ee">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('bam.theme')||'null');if(t)document.documentElement.setAttribute('data-theme',t);var f=JSON.parse(localStorage.getItem('bam.fs')||'null');if(f)document.documentElement.style.setProperty('--fs',{s:.88,m:1,l:1.25}[f]||1)}catch(e){}</script>
+</head>
+<body>
+
+<div id="splash" class="view on" role="button" aria-label="Open Book and me" tabindex="0">
+  <img id="splashimg" alt="Book and me. A girl reading on a sofa." width="736" height="920">
+  <p>tap to open &#9825;</p>
+</div>
+
+<div id="shelf" class="view">
+  <div class="wrap">
+    <div class="top">
+      <h1>Book and me<small>one book a day, ten minutes at a time</small></h1>
+      <div class="acts">
+        <button class="ibtn" data-act="mail" aria-label="Search for a book"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 7.5 12 13l8.5-5.5"/></svg></button>
+        <button class="ibtn musicb" data-act="music" aria-label="Music box"><span class="mini"></span></button>
+        <button class="ibtn" data-act="font" aria-label="Text size"><svg viewBox="0 0 24 24"><path d="M3 18 8 6l5 12M4.8 14h6.4M15 18l3-7 3 7M16 16h4"/></svg></button>
+      </div>
+    </div>
+    <div class="prog"><span id="progtxt">0 of 0 read</span><div class="bar"><i id="progbar"></i></div></div>
+    <div class="newnote">New books coming every weekend&nbsp;&#9825;<small>stay tuned</small></div>
+    <div id="today"></div>
+    <div class="chips" id="chips" aria-label="Book groups"></div>
+    <div id="shelves"></div>
+    <p class="foot" id="foot"></p>
+  </div>
+</div>
+
+<div id="reader" class="view">
+  <div class="bar2">
+    <button class="ibtn" id="back" aria-label="Back to the shelf"><svg viewBox="0 0 24 24"><path d="M14.5 5 7.5 12l7 7"/></svg></button>
+    <div class="sp" id="rtitle"></div>
+        <div class="acts">
+      <button class="ibtn" id="bmbtn" aria-label="Bookmark this page" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg></button>
+      <button class="ibtn" data-act="font" aria-label="Text size"><svg viewBox="0 0 24 24"><path d="M3 18 8 6l5 12M4.8 14h6.4M15 18l3-7 3 7M16 16h4"/></svg></button>
+      <button class="ibtn musicb" data-act="music" aria-label="Music box"><span class="mini"></span></button>
+      <button class="pill" id="readbtn" aria-pressed="false"><span class="l1">Mark as read</span><span class="l2">Mark read</span></button>
+    </div>
+  </div>
+  <div id="stage"><div id="book"></div></div>
+  <div class="bot">
+    <button class="arrow" id="prev" aria-label="Previous page">&#8249;</button>
+    <div id="pgno">Cover</div>
+    <button class="arrow" id="next" aria-label="Next page">&#8250;</button>
+    <button class="ibtn" id="zoom" aria-label="Zoom the picture" hidden><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M11 8.5v5M8.5 11h5"/></svg></button>
+  </div>
+</div>
+
+<div id="mail" role="dialog" aria-label="Find a book" aria-hidden="true">
+  <div class="env" aria-hidden="true"><div class="back"></div><div class="heart"></div><div class="flap"></div></div>
+  <div class="letter">
+    <button class="x" id="mailx" aria-label="Close search">&times;</button>
+    <h3>Find a book</h3>
+    <label class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="q" type="search" placeholder="Type a title, writer or word" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search books"></label>
+    <div class="chips" id="mchips" aria-label="Groups"></div>
+    <div id="mres"></div>
+  </div>
+</div>
+
+<div id="sheet" aria-live="polite"></div>
+<div id="lb" role="dialog" aria-label="Picture"><button class="x" id="lbx">Close</button><div id="lbs"></div><div class="tip">tap the picture to zoom in or out</div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="glow"></div>
+<div id="cordtip"></div>
+<div id="cord" aria-hidden="false"><div class="ln"></div><button id="bead" aria-label="Pull the thread to change the light"><i></i><u></u></button></div>
+<audio id="aud" preload="none"></audio>
+
+<script src="config.js"></script>
+<script src="page-flip.js"></script>
+<script src="meta.js"></script>
+<script src="stickers.js"></script>
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
